@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>강의장 대관</title>
+<style>
+:root{--main:#004884;--ink:#14212E;--sub:#46586B;--line:#D8E0EA;--bg:#F6F8FB;--info:#E8F0FC;--warn:#FFF4D6;--red:#C8102E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.55 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.flag{height:5px;background:linear-gradient(90deg,#FFB000 0 50%,#3366CC 50% 75%,#C8102E 75%)}
+main{max-width:1080px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:1.45rem;margin:10px 0 2px;color:var(--main)}
+h2{font-size:1.1rem;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--main);color:var(--main)}
+h3{font-size:1.08rem;margin:0}
+.cond{color:var(--sub);font-size:.92rem;margin:0}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-size:.85rem;color:var(--sub)}
+.bar input{width:7.5em}
+a{color:var(--main)}
+button,select,input,textarea{font:inherit;color:inherit}
+input,textarea,select{border:1px solid var(--line);border-radius:6px;padding:8px 9px;background:#fff;width:100%}
+textarea{min-height:64px;resize:vertical;display:block}
+button{border:1px solid var(--main);background:#fff;color:var(--main);border-radius:6px;padding:8px 12px;cursor:pointer}
+button.pri{background:var(--main);color:#fff}
+.venues{display:grid;gap:18px}
+.v{border-top:1px solid var(--line);padding-top:14px;min-width:0}
+.vh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.vh h3{min-width:0}.vh select{width:auto;flex:none;min-width:6.6em;font-weight:700;padding:6px 8px}
+.s1{background:var(--info)}.s2{background:var(--warn)}.s3{background:#f3d9de;color:#7a0a1c}.s4{background:var(--main);color:#fff}
+.addr{color:var(--sub);font-size:.88rem;margin:2px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-weight:700;color:var(--sub)}
+td.n{white-space:nowrap}
+.fac{font-size:.9rem;margin:6px 0}
+.note{background:var(--warn);padding:8px 10px;font-size:.9rem;margin:8px 0}
+.note ul{margin:0;padding-left:1.1em}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.acts a{display:inline-block;border:1px solid var(--main);border-radius:6px;padding:7px 10px;font-size:.88rem;text-decoration:none;background:#fff}
+.acts a.pri{background:var(--main);color:#fff}
+.ph{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+.ph img{height:84px;width:126px;object-fit:cover;border-radius:4px;cursor:pointer;flex:none}
+.cks{list-style:none;margin:8px 0;padding:0}
+.cks li{border-bottom:1px solid var(--line)}
+.cks label{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;cursor:pointer;font-size:.94rem}
+.cks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--main)}
+.cks small{display:block;color:var(--sub);font-size:.8rem}
+.cks .done{color:var(--sub)}
+.by{color:var(--sub);font-size:.78rem;margin:3px 0 0}
+.prog{font-size:.82rem;color:var(--sub);margin:6px 0 0}
+.form{display:grid;gap:8px;background:var(--bg);padding:12px}
+.form label{font-size:.84rem;color:var(--sub);display:grid;gap:3px}
+pre{white-space:pre-wrap;background:var(--bg);padding:12px;font:inherit;font-size:.92rem;margin:8px 0}
+details summary{cursor:pointer;color:var(--main);font-weight:700;padding:6px 0}
+.del{border:0;color:var(--sub);font-size:.8rem;padding:4px;text-decoration:underline}
+#lb{position:fixed;inset:0;background:rgba(10,20,35,.9);display:none;align-items:center;justify-content:center;z-index:9;padding:10px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:92vh}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-size:.86rem;display:none;z-index:10}
+@media(min-width:760px){.venues{grid-template-columns:1fr 1fr;gap:22px 28px}.form{grid-template-columns:1fr 1fr}.form .w{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<main>
+<h1>강의장 대관</h1>
+<p class="cond">12/9~11(보고타 현지) · 매일 08:00~18:00 · 60명 · 책상+의자(montaje tipo aula)</p>
+<div class="bar"><span id="sync"></span><label>내 이름 <input id="me" placeholder="이름" autocomplete="off"></label></div>
+
+<h2>후보 장소</h2>
+<div class="venues" id="venues"></div>
+
+<h2>장소 추가</h2>
+<form class="form" id="addf">
+<label>장소명 *<input name="name" required></label>
+<label>주소ㆍ접근<input name="addr" placeholder="주소, MinTIC에서 이동 시간"></label>
+<label>홀 이름<input name="hall"></label>
+<label>책상형 정원<input name="cap" placeholder="예: 60석"></label>
+<label>요금<input name="price" placeholder="예: 1일 COP 0,000,000 (세금 포함 여부)"></label>
+<label>연락처<input name="tel" placeholder="전화, WhatsApp, 메일"></label>
+<label class="w">근거 링크<input name="link" type="url" placeholder="https://"></label>
+<label class="w">메모<textarea name="memo" placeholder="시설, 주차, 식음료, 유의점"></textarea></label>
+<div class="w"><button class="pri" type="submit">장소 추가</button></div>
+</form>
+
+<h2>확정 전 공통 확인</h2>
+<ul class="cks two" id="common"></ul>
+
+<h2>스페인어 문의문</h2>
+<details><summary>문의문 보기</summary>
+<button type="button" id="cp">스페인어 문의문 복사</button>
+<pre id="es">Asunto: Consulta de disponibilidad y cotización: capacitación para 60 personas, del 9 al 11 de diciembre
+
+Buenos días.
+
+¿Podrían confirmar si tienen disponible un mismo salón los días 9, 10 y 11 de diciembre de 2026, de 08:00 a 18:00 (hora de Bogotá), para una capacitación de 60 personas en total, incluido el equipo organizador, con mesas y sillas en montaje tipo aula? El día 11 también necesitamos el salón por la tarde.
+
+Les agradecemos indicar el nombre del salón y enviarnos un plano del montaje para 60 personas y el precio total en COP para los tres días, con impuestos, mobiliario, proyector y pantalla o pantalla digital, micrófonos, Wi-Fi y tomas de corriente para los portátiles.
+
+Por favor, coticen por separado un refrigerio con pasabocas y café para 60 personas por día (180 servicios en total, sin almuerzo), e indiquen las condiciones y el costo del parqueadero para asistentes.
+
+Por ahora solo estamos consultando disponibilidad y precios; no solicitamos una reserva. Muchas gracias.</pre>
+<pre>(국문 대조)
+제목: 공실 및 견적 문의: 60명 교육, 12월 9~11일
+
+안녕하세요.
+
+2026년 12월 9, 10, 11일 08:00~18:00(보고타 시각)에 같은 홀을 쓸 수 있는지 확인 부탁드립니다. 운영진 포함 총 60명 교육이며 책상과 의자를 놓는 교실형 배치입니다. 11일은 오후에도 홀이 필요합니다.
+
+홀 이름, 60명 배치도, 3일 총액(COP, 세금ㆍ집기ㆍ프로젝터와 스크린 또는 디지털 화면ㆍ마이크ㆍWi-Fiㆍ노트북용 콘센트 포함)을 알려 주시기 바랍니다.
+
+간식(핑거푸드와 커피) 1일 60명분(총 180인분, 점심 제외)은 따로 견적해 주시고, 참석자 주차 조건과 비용도 알려 주세요.
+
+지금은 공실과 가격만 문의하며 예약 요청이 아닙니다. 감사합니다.</pre>
+<pre>(도서관에만 추가)
+¿Puede una entidad coreana sin RUT ni RIT colombiano contratar directamente y recibir una factura a su nombre? En ese caso, ¿qué documentos equivalentes aceptan y cuánto tarda el trámite? ¿Se permite ofrecer refrigerios en la Sala Múltiple, en otro espacio autorizado o con un proveedor externo?
+
+콜롬비아 RUTㆍRIT가 없는 한국 기관이 직접 계약하고 기관 명의 청구서를 받을 수 있습니까? 가능하다면 대체 서류와 처리 기간은 어떻게 됩니까? 다목적실이나 허가된 다른 공간에서, 또는 외부 업체를 통해 간식을 제공할 수 있습니까?</pre>
+</details>
+</main>
+<div id="lb"><img alt=""></div>
+<div id="toast"></div>
+
+<script>
+/* 저장소 주소. 비어 있으면 이 기기에만 저장된다 */
+const API='https://script.google.com/macros/s/AKfycbyQWIbWjrJL7VIXcUKZ8DGL2mC-7pnqnXjWsnGVXU_B_q8Ttjh7qUQ1FWm3C8rcK5y3/exec';
+const STATUS=['미문의','문의 중','견적 수령','탈락','확정'];
+const VCHK=['같은 홀 3일 공실','60석 책상형 배치도','장비ㆍ전원ㆍWi-Fi','세금 포함 견적서'];
+const MAP=q=>'https://www.google.com/maps/dir/?api=1&origin=Edificio+Murillo+Toro+MinTIC+Bogot%C3%A1&destination='+encodeURIComponent(q);
+const VENUES=[
+{id:'dann',name:'Hotel Dann Avenida 19',addr:'Calle 19 #5-72 · MinTIC에서 도보 약 12~16분(추정)',
+ halls:[['América','75석','100㎡'],['Bogotá','60석','115㎡'],['Bolívar','60석','95㎡']],price:'미공개',
+ fac:'프로젝터, 음향, Wi-Fi, 커피 스테이션, 케이터링, 주차(일부 별도 비용)',
+ notes:['América 홀 우선 요청','60석 홀은 강사ㆍ통역 자리와 통로를 넣은 배치도 필요'],
+ acts:[['WhatsApp','https://wa.me/573227169798',1],['전화','tel:+576015558550'],['길찾기',MAP('Hotel Dann Avenida 19, Calle 19 #5-72, Bogotá')+'&travelmode=walking'],['근거','https://hotelesdann.com/avenida19/eventos-en-el-centro-de-bogota/']],
+ ph:['dann-2','dann-3','dann-1']},
+{id:'grand',name:'Hotel Grand Park',addr:'Carrera 5 #23-34 · MinTIC에서 도보 약 18~23분(추정)',
+ halls:[['Top of the Park','80석','288㎡'],['Robayo','100석','304㎡'],['L. Sánchez','120석','205㎡']],price:'미공개',
+ fac:'프로젝터 또는 LED TV, 무선 마이크ㆍ음향, Wi-Fi, 냉방, 커피브레이크',
+ notes:['호텔협회 자료에 주차 없음으로 표시. 주차 가능 여부 확인','견적서에 홀 이름과 60석 배치도를 적어 달라고 요청'],
+ acts:[['견적 문의(WhatsApp)','https://wa.me/message/VCZLKRLAQSB4I1',1],['행사팀 전화','tel:+573176667317'],['대표 전화','tel:+576017450789'],['메일','mailto:reservas@hotelgrandpark.com.co'],['길찾기',MAP('Hotel Grand Park, Carrera 5 #23-34, Bogotá')+'&travelmode=walking'],['근거(정원)','https://cotelcobogota.com/alojate-bogota-cundinamarca/hotel-grand-park/'],['호텔 행사 안내','https://hotelgrandpark.com.co/eventos-empresariales/']],
+ ph:['grand-2','grand-3','grand-1']},
+{id:'four',name:'Four Points by Sheraton Tequendama',addr:'Calle 26 #10-42 · 호텔 3곳 중 MinTIC에서 가장 멂',
+ halls:[['Bolívar','150석','478.9㎡']],price:'대관료 미공개 · 커피브레이크 1인 $8 표기(통화 미표시)',
+ fac:'Wi-Fi, 프로젝터ㆍ스크린, 마이크ㆍ음향, 장비 기술 지원, 식음료',
+ notes:['60명용 분할 구획을 제안받으면 그 구획의 정원ㆍ방음ㆍ가격 확인'],
+ acts:[['견적 양식','https://www.marriott.com/meetings-events/rfp/event-profile.mi?marshaCode=bogpt',1],['전화','tel:+576013820300'],['길찾기',MAP('Four Points by Sheraton Tequendama, Calle 26 #10-42, Bogotá')+'&travelmode=walking'],['근거','https://www.marriott.com/es/hotels/bogpt-four-points-tequendama-bogota/events/']],
+ ph:['four-2','four-1']},
+{id:'lib',name:'Biblioteca Pública Virgilio Barco (공공 도서관)',addr:'Av. Carrera 60 #57-60, Teusaquillo · MinTIC에서 차량 이동',
+ halls:[['Sala múltiple','60석','의자만 120석']],price:'종일(08~18시) COP 4,489,007 · 3일 13,467,021 / 반일 2,608,706 / 야간(18~22시) 4,133,275 / 추가 1시간 660,646',
+ fac:'65인치 디지털 화면, 음향 700W, 8채널 콘솔 (마이크ㆍWi-Fiㆍ전원 미확인)',
+ notes:['월요일ㆍ공휴일 휴관(12/7, 12/8). 사전 세팅은 당일 아침만 가능할 수 있음','계약 서류에 콜롬비아 RUTㆍRIT 요구. 한국 법인 직접 계약 가능 여부 확인','전액 납부 뒤 예약 확정','다목적실 간식 제공ㆍ외부 업체 반입 가능 여부 확인'],
+ extra:['한국 법인 직접 계약 가능','간식 제공 가능'],
+ acts:[['메일(대관 담당 Derly Vargas)','mailto:comercial@biblored.gov.co',1],['전화','tel:+573107941568'],['길찾기',MAP('Biblioteca Pública Virgilio Barco, Bogotá')+'&travelmode=driving'],['근거(요금표)','https://www.biblored.gov.co/sites/default/files/servicios/brochure-2025.pdf#page=8'],['도서관 안내','https://www.biblored.gov.co/bibliotecas/biblioteca-virgilio']],
+ ph:['lib-1','lib-2']}
+];
+const COMMON=[
+['일정','같은 홀 3일 확보, 일별 사용ㆍ설치ㆍ철수 시간을 서면으로'],
+['배치','60명 전원 책상+의자, 강사ㆍ통역 자리와 통로가 표시된 배치도'],
+['인터넷ㆍ전원','노트북 60대 동시 접속, 콘센트ㆍ멀티탭 수량'],
+['장비','프로젝터ㆍ스크린, HDMIㆍUSB-C, 무선 마이크, 음향, 기술 담당자'],
+['사전 점검','12/9 첫 강의 전 장비 시험 시간'],
+['식음료','간식ㆍ커피ㆍ물 1인 단가, 최소 보장 인원'],
+['접근ㆍ동선','등록 위치, 엘리베이터, 화장실, 승하차, 장비 반입'],
+['견적ㆍ계약','3일 총액(세금 포함), 선금, 변경ㆍ취소 조건, 청구서 발행'],
+['확정 후 안내','장소명ㆍ주소ㆍ지도ㆍ입구를 안내 페이지와 초청 안내에 반영']
+];
+
+const ORIG={'dann-1':'https://hotelesdann.com/avenida19/wp-content/uploads/sites/6/2020/08/fachada-hotel-dann-avenida-19-bogot-colombia_36706889184_o-1.jpg','dann-2':'https://hotelesdann.com/avenida19/wp-content/uploads/sites/6/2026/04/Salon-America-1-scaled-1.jpg','dann-3':'https://hotelesdann.com/avenida19/wp-content/uploads/sites/6/2026/04/Salon-Bogota-2-scaled-1.jpg','grand-1':'https://greyworldnomads.com/wp-content/uploads/2014/07/Hotel-Grand-Park.jpg','grand-2':'https://hotelgrandpark.com.co/wp-content/uploads/2026/09/Top_of_the_park_1.1-1024x683.webp','grand-3':'https://hotelgrandpark.com.co/wp-content/uploads/2026/10/gr3-1024x683.webp','four-1':'https://marriott.scene7.com/is/image/marriotts7prod/fp-bogpt-facade-19973-25584:Wide-Hor?fit=constrain&wid=900','four-2':'https://marriott.scene7.com/is/image/marriotts7prod/fp-bogpt-meeting-room-29639-28496:Wide-Hor?fit=constrain&wid=1000'};
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.dataset.p)return;const o=ORIG[t.dataset.p];if(o&&!t.dataset.f){t.dataset.f=1;t.src=o}else t.remove()},true);
+/* ---- 저장 ---- */
+const LS='venue-kv-v1';let kv={};
+try{kv=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=k=>kv[k]?kv[k].v:undefined;
+const meEl=$('#me');try{meEl.value=localStorage.getItem('venue-me')||''}catch(e){}
+meEl.onchange=()=>{try{localStorage.setItem('venue-me',meEl.value.trim())}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(kv))}catch(e){}}
+function set(k,v){
+  const rec={v:v,by:meEl.value.trim(),at:Date.now()};kv[k]=rec;saveLocal();render();
+  if(API){fetch(API,{method:'POST',body:JSON.stringify({k:k,v:v,by:rec.by})}).then(r=>r.json()).then(()=>syncMsg(true)).catch(()=>{syncMsg(false);toast('저장 실패. 연결 확인')})}
+}
+function syncMsg(ok){$('#sync').textContent=API?(ok?'팀 공유 저장 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 갱신':'연결 안 됨'):'이 기기에만 저장'}
+function pull(){
+  if(!API){syncMsg();return}
+  fetch(API).then(r=>r.json()).then(d=>{
+    const editing=document.activeElement&&/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)&&document.activeElement.id!=='me';
+    kv=d||{};saveLocal();syncMsg(true);if(!editing)render()
+  }).catch(()=>syncMsg(false))
+}
+const when=r=>r&&r.at?((r.by?r.by+' · ':'')+new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})):'';
+
+/* ---- 화면 ---- */
+function allVenues(){
+  const added=Object.keys(kv).filter(k=>k.indexOf('venue:')===0&&kv[k].v).map(k=>Object.assign({id:k.slice(6),added:1,by:kv[k].by},kv[k].v));
+  added.sort((a,b)=>a.id<b.id?-1:1);return VENUES.concat(added)
+}
+function ck(key,label,sub){
+  const r=kv[key],on=r&&r.v;
+  return '<li><label'+(on?' class="done"':'')+'><input type="checkbox" data-k="'+esc(key)+'"'+(on?' checked':'')+'><span>'+label+(sub?'<small>'+sub+'</small>':'')+(on&&when(r)?'<small>'+esc(when(r))+'</small>':'')+'</span></label></li>'
+}
+function card(v){
+  const st=+get('st:'+v.id)||0,list=VCHK.concat(v.extra||[]);
+  const done=list.filter((_,i)=>get('ck:'+v.id+':'+i)).length;
+  let h='<section class="v"><div class="vh"><h3>'+esc(v.name)+'</h3><select class="s'+st+'" data-st="'+esc(v.id)+'" aria-label="진행 상태">'+STATUS.map((s,i)=>'<option value="'+i+'"'+(i===st?' selected':'')+'>'+s+'</option>').join('')+'</select></div>';
+  if(v.addr)h+='<p class="addr">'+esc(v.addr)+'</p>';
+  if(v.halls)h+='<table><tr><th>홀</th><th>책상형</th><th>면적ㆍ비고</th></tr>'+v.halls.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="n">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>';
+  if(v.added){
+    h+='<table>'+[['홀',v.hall],['책상형 정원',v.cap],['요금',v.price],['연락처',v.tel],['메모',v.memo]].filter(r=>r[1]).map(r=>'<tr><th>'+r[0]+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
+    if(v.link&&/^https?:\/\//.test(v.link))h+='<div class="acts"><a href="'+esc(v.link)+'" target="_blank" rel="noopener">근거 링크</a><a href="'+MAP(v.name+' Bogotá')+'" target="_blank" rel="noopener">길찾기</a></div>';
+  }else{
+    h+='<p class="fac"><b>요금</b> '+esc(v.price)+'</p><p class="fac"><b>시설</b> '+esc(v.fac)+'</p>';
+    h+='<div class="note"><ul>'+v.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>';
+    h+='<div class="acts">'+v.acts.map(a=>'<a'+(a[2]?' class="pri"':'')+' href="'+a[1]+'"'+(/^http/.test(a[1])?' target="_blank" rel="noopener"':'')+'>'+a[0]+'</a>').join('')+'</div>';
+    h+='<div class="ph">'+v.ph.map(p=>'<img loading="lazy" data-p="'+p+'" src="img/'+p+'.jpg" alt="'+esc(v.name)+' 사진">').join('')+'</div>';
+  }
+  h+='<ul class="cks">'+list.map((c,i)=>ck('ck:'+v.id+':'+i,c)).join('')+'</ul><p class="prog">확인 '+done+' / '+list.length+'</p>';
+  const m=kv['memo:'+v.id];
+  h+='<textarea data-memo="'+esc(v.id)+'" placeholder="메모(통화 내용, 견적 금액, 담당자 등)">'+esc(m?m.v:'')+'</textarea>'+(m&&m.v?'<p class="by">'+esc(when(m))+'</p>':'');
+  if(v.added)h+='<p class="by">추가: '+esc(v.by||'')+' <button class="del" data-del="'+esc(v.id)+'">이 장소 삭제</button></p>';
+  return h+'</section>'
+}
+function render(){
+  $('#venues').innerHTML=allVenues().map(card).join('');
+  $('#common').innerHTML=COMMON.map((c,i)=>ck('cm:'+i,'<b>'+c[0]+'</b>',c[1])).join('')
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.k)set(t.dataset.k,t.checked?1:0);
+  else if(t.dataset.st)set('st:'+t.dataset.st,+t.value);
+  else if(t.dataset.memo!==undefined&&t.tagName==='TEXTAREA'){set('memo:'+t.dataset.memo,t.value.trim());toast('메모 저장')}
+});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.del){if(t.dataset.sure){set('venue:'+t.dataset.del,null)}else{t.dataset.sure=1;t.textContent='한 번 더 누르면 삭제'}}
+  else if(t.closest('.ph')&&t.tagName==='IMG'){$('#lb img').src=t.src;$('#lb').classList.add('on')}
+  else if(t.closest('#lb'))$('#lb').classList.remove('on')
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+$('#addf').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,o={};
+  ['name','addr','hall','cap','price','tel','link','memo'].forEach(n=>o[n]=f[n].value.trim());
+  if(!o.name)return;
+  set('venue:u'+Date.now().toString(36),o);f.reset();toast('장소 추가됨');
+  $('#venues').lastElementChild.scrollIntoView({behavior:'smooth'})
+});
+$('#cp').onclick=()=>{const t=$('#es').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('복사됨')).catch(()=>{const r=document.createRange();r.selectNode($('#es'));getSelection().removeAllRanges();getSelection().addRange(r);toast('선택됨. 복사해 쓰세요')})};
+render();pull();if(API)setInterval(pull,30000);
+</script>
+</body>
+</html>
