@@ -57,6 +57,7 @@ details summary{cursor:pointer;color:var(--main);font-weight:700;padding:6px 0}
 .del{border:0;color:var(--sub);font-size:.8rem;padding:4px;text-decoration:underline}
 #lb{position:fixed;inset:0;background:rgba(10,20,35,.9);display:none;align-items:center;justify-content:center;z-index:9;padding:10px}
 #lb.on{display:flex}
+#lbx{position:absolute;top:12px;right:12px;background:#fff;font-weight:700;padding:10px 16px}
 #lb img{max-width:100%;max-height:92vh}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;font-size:.86rem;display:none;z-index:10}
 @media(min-width:760px){.venues{grid-template-columns:1fr 1fr;gap:22px 28px}.form{grid-template-columns:1fr 1fr}.form .w{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}
@@ -120,7 +121,7 @@ Por ahora solo estamos consultando disponibilidad y precios; no solicitamos una 
 콜롬비아 RUTㆍRIT가 없는 한국 기관이 직접 계약하고 기관 명의 청구서를 받을 수 있습니까? 가능하다면 대체 서류와 처리 기간은 어떻게 됩니까? 다목적실이나 허가된 다른 공간에서, 또는 외부 업체를 통해 간식을 제공할 수 있습니까?</pre>
 </details>
 </main>
-<div id="lb"><img alt=""></div>
+<div id="lb"><button type="button" id="lbx">닫기</button><img alt=""></div>
 <div id="toast"></div>
 
 <script>
